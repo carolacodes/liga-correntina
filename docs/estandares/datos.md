@@ -4,17 +4,17 @@ Stack: Python, SQL (SQLite), pytest. Además de [general.md](general.md).
 
 ## Nombres
 
-| Qué | Formato | Ejemplo |
-|---|---|---|
-| Módulos Python | `snake_case.py` | `liga.py` |
-| Funciones y variables | `snake_case` | `goles_por_fecha` |
-| Constantes | `UPPER_SNAKE_CASE` | `RAIZ` |
-| Consultas SQL | `sql/<nombre_consulta>.sql` | `goles_por_fecha.sql` |
-| CSV | `data/<plural>.csv` | `partidos.csv` |
-| Tablas y columnas SQL | `snake_case`, plural la tabla | `partidos`, `goles_local` |
-| Tests | `tests/test_<tema>.py` | `test_liga.py` |
-| Funciones de test | `test_ca<N>_<frase>` | `test_ca1_suma_goles_por_fecha` |
-| E2E | `tests/test_e2e.py`, `@pytest.mark.e2e` | |
+| Qué                   | Formato                                 | Ejemplo                         |
+| --------------------- | --------------------------------------- | ------------------------------- |
+| Módulos Python        | `snake_case.py`                         | `liga.py`                       |
+| Funciones y variables | `snake_case`                            | `goles_por_fecha`               |
+| Constantes            | `UPPER_SNAKE_CASE`                      | `RAIZ`                          |
+| Consultas SQL         | `sql/<nombre_consulta>.sql`             | `goles_por_fecha.sql`           |
+| CSV                   | `data/<plural>.csv`                     | `partidos.csv`                  |
+| Tablas y columnas SQL | `snake_case`, plural la tabla           | `partidos`, `goles_local`       |
+| Tests                 | `tests/test_<tema>.py`                  | `test_liga.py`                  |
+| Funciones de test     | `test_ca<N>_<frase>`                    | `test_ca1_suma_goles_por_fecha` |
+| E2E                   | `tests/test_e2e.py`, `@pytest.mark.e2e` |                                 |
 
 ## Arquitectura
 
@@ -47,3 +47,23 @@ tests/        pytest
 ## Tests
 
 - pytest. Comandos: `python -m pytest -m "not e2e"` y `python -m pytest -m e2e`.
+
+## Calidad de datos
+
+- Los valores NULL no deben interpretarse como cero.
+- Las consultas deben manejar correctamente los registros incompletos.
+- Los resultados deben tener un orden determinista.
+- Utilizar nombres de columnas descriptivos y consistentes.
+
+## Legibilidad y mantenibilidad
+
+- Utilizar CTEs cuando permitan simplificar consultas SQL complejas.
+- Evitar duplicación de lógica.
+- Agregar comentarios únicamente cuando la lógica no sea evidente.
+- Priorizar soluciones simples y fáciles de mantener.
+
+## Cobertura de pruebas
+
+- Verificar casos normales, casos límite y registros incompletos.
+- Cada test debe comprobar un comportamiento específico.
+- Los tests deben ser independientes y reproducibles.
