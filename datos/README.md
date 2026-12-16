@@ -1,12 +1,7 @@
 # Datos: tabla de posiciones
 
-**Pedido:** "Quiero la tabla de posiciones del torneo."
+`tabla_posiciones` calcula la clasificación desde `data/partidos.csv`: incluye todos los equipos, excluye partidos sin jugar y ordena por puntos, diferencia de gol, goles a favor y equipo.
 
-- Datos: `data/partidos.csv` (los goles vacíos son partidos sin jugar).
-- Dónde: una consulta nueva `sql/posiciones.sql` y su función en `liga.py`.
-- Ejemplo a seguir: `sql/goles_por_fecha.sql` y `tests/test_liga.py`.
-- E2E: en `tests/`, marcado con `@pytest.mark.e2e`.
+Ejecutá `python liga.py` para ver una tabla legible junto con los goles por fecha.
 
-El pedido está incompleto a propósito: descubrí qué falta decidir.
-
-Probar a mano: `python liga.py`
+Pruebas: `python -m pytest -m "not e2e"` y `python -m pytest -m e2e`.
